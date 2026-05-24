@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: 14 29 58;
+  --navy-deep: 7 15 34;
+  --gold: 184 138 50;
+  --ivory: 253 252 249;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fdfcf9;
+  color: #0a0f1e;
+  font-feature-settings: "ss01", "cv01", "cv11";
+}
+
+/* Selection */
+::selection {
+  background: rgb(var(--navy));
+  color: rgb(var(--ivory));
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #faf7f0; }
+::-webkit-scrollbar-thumb { background: #c4d2e6; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94afd1; }
+
+@layer components {
+  /* Editorial overline — small uppercase label used throughout the site */
+  .overline {
+    @apply text-xs uppercase tracking-editorial text-navy-700 font-medium;
+  }
+  .overline-gold {
+    @apply text-xs uppercase tracking-editorial text-gold-600 font-medium;
+  }
+
+  /* Headline — big editorial serif */
+  .headline {
+    @apply font-display text-navy-950 tracking-tightest leading-[1.02];
+  }
+
+  /* Hairline divider — gold */
+  .rule-gold {
+    @apply h-px w-12 bg-gold-500;
+  }
+
+  /* Container */
+  .container-x {
+    @apply mx-auto w-full max-w-8xl px-6 md:px-10 lg:px-16;
+  }
+
+  /* Primary CTA — restrained, editorial */
+  .btn-primary {
+    @apply inline-flex items-center gap-3 bg-navy-950 px-7 py-3.5 text-sm uppercase tracking-editorial text-ivory-50 transition-all duration-500 ease-out-expo hover:bg-navy-800 hover:gap-4;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-3 border border-navy-200 px-7 py-3.5 text-sm uppercase tracking-editorial text-navy-900 transition-all duration-500 ease-out-expo hover:border-navy-950 hover:gap-4;
+  }
+
+  /* Gold underline on hover for inline links */
+  .link-gold {
+    @apply relative inline-block text-navy-900 transition-colors;
+  }
+  .link-gold::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-gold-500 transition-all duration-500 ease-out-expo;
+  }
+  .link-gold:hover::after { @apply w-full; }
+}
+
+/* Paper-grain backdrop — barely visible, adds warmth */
+.bg-grain {
+  background-image:
+    radial-gradient(rgba(14,29,58,0.025) 1px, transparent 1px),
+    radial-gradient(rgba(184,138,50,0.02) 1px, transparent 1px);
+  background-size: 22px 22px, 38px 38px;
+  background-position: 0 0, 11px 19px;
+}
+
+/* Decorative serial number (used in section labels) */
+.serial {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
